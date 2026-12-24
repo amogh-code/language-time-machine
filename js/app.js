@@ -32,6 +32,7 @@ const speak = (w, d = 60, o) => { clearTimeout(sayT); sayT = setTimeout(() => vo
 
 wall.on.grab = () => { voice.wake(); stopRun(); start(); };
 wall.on.move = (p, y) => {
+  if (mode === 'name') y = Math.max(y, 2026);
   $('#year').textContent = yr(y); $('#era').textContent = mode === 'name' ? (y > 2030 ? 'One of many futures' : 'Today') : mode === 'fan' ? (p < wall.split ? tree.from : y > 2020 ? 'Today' : 'Latin’s children') : era(lang, y);
   if ((p < 20 || y > 2060) && mode !== 'name') setLaw(''); $('.futures')?.classList.toggle('gone', p < wall.max - 60);
 };

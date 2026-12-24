@@ -116,7 +116,7 @@ export class Wall {
     this.split = split; this.b = bundles.map((b, k) => ({ ...b, cloth: new Cloth(b.run, this.r.P[k], this.r.end, gap), seen: -1, lift: 0 })); this.p = clamp(at, 0, this.max); this.b.forEach(b => (b.seen = b.cloth.step(this.p))); this.v = 0; this.goal = null; this.pick = null; this.wake(); return this;
   }
   future(f, years = 974, len = 900) { const w = this.b[0].cloth.word(this.r.end); this.fray = new Fray(w, f.runs.slice(0, 80), len, years, this.o.spread ?? 2.6); this.fray.f = f; this.fray.years = years; this.max = this.r.end + len; this.wake(); }
-  year(p = this.p) { return p <= this.r.end || !this.fray ? this.r.year(p) : this.r.y1 + (p - this.r.end) / this.fray.len * this.fray.years; }
+  year(p = clamp(this.p, 0, this.max)) { return p <= this.r.end || !this.fray ? this.r.year(p) : this.r.y1 + (p - this.r.end) / this.fray.len * this.fray.years; }
   pos(y) { return y <= this.r.y1 ? this.r.pos(y) : this.r.end + (y - this.r.y1) / this.fray.years * this.fray.len; }
   unit(k = 0) { const n = this.b.length, m = Math.max(...this.b.map(b => b.cloth.max)) + (n === 1 && this.fray ? .9 : .12), room = (this.o.width ? this.o.width(this) : this.W) / n * (n > 1 ? .86 : .9); return Math.min(this.o.unit || (n > 1 ? 34 : 74), room / (2 * m)); }
   // the trunk hangs wide, then narrows as its children part
@@ -124,7 +124,7 @@ export class Wall {
   cx(k, p) { const n = this.b.length, mid = this.o.mid ? this.o.mid(this) : this.W / 2; if (n === 1) return mid; const W = this.o.width ? this.o.width(this) : this.W, col = mid - W / 2 + W * (k + .5) / n, t = ease(clamp((p - this.split) / (this.o.fan || 230), 0, 1)); return mix(mid, col, t); }
   get head() { const top = this.o.top, hold = this.fray && this.o.lift ? this.o.hold - this.o.lift * ease(clamp((this.p - this.r.end + 60) / 260, 0, 1)) : this.o.hold, cut = Math.min(top + this.p, top + (this.H - top) * hold); return { top, cut, pTop: this.p - (cut - top) }; }
   wake() { this.busy = 90; if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame(this.loop); } }
-  go(p, speed = 0) { this.goal = clamp(p, 0, this.max); this.speed = speed; this.wake(); }
+  go(p, speed = 0) { this.v = 0; this.goal = clamp(p, 0, this.max); this.speed = speed; this.wake(); }
   hand() {
     const c = this.c; let id = null, y = 0, x = 0, t = 0, mv = 0, axis = 0; c.style.touchAction = this.o.touch || 'none';
     c.addEventListener('pointerdown', e => { if (e.button) return; id = e.pointerId; y = e.clientY; x = e.clientX; t = e.timeStamp; mv = 0; this.goal = null; this.v = 0; this.held = true; c.setPointerCapture(id); this.on.grab?.(); this.wake(); });
@@ -134,7 +134,7 @@ export class Wall {
     c.addEventListener('wheel', e => { e.preventDefault(); this.goal = null; const d = e.deltaY * (e.deltaMode ? 28 : 1); this.wt = clamp((this.wt ?? this.p) + d, 0, this.max); this.on.grab?.(); this.wake(); }, { passive: false });
   }
   tap(x, y) { const { cut } = this.head; for (let k = 0; k < this.b.length; k++) { const b = this.b[k], pp = this.p - (cut - y), u = this.uAt(clamp(pp, 0, this.p)), cx = this.cx(k, clamp(pp, 0, this.p)); if (this.b.length > 1 && this.p > this.split && Math.abs(x - this.cx(k, this.p)) < this.W / this.b.length / 2 && y > this.H * .3) return this.on.bundle?.(b, k); if (this.b.length === 1 || Math.abs(x - cx) < u * b.cloth.max) { const s = b.cloth.slots(clamp(Math.min(pp, this.p), 0, b.cloth.end)).find(q => x >= cx + q.L * u - 4 && x <= cx + q.R * u + 4); if (s) return this.on.sound?.(s.s, b); } } this.on.empty?.(); }
-  cross() { this.b.forEach((b, k) => { const s = b.cloth.step(this.p); if (s !== b.seen) { const dir = s > b.seen ? 1 : -1; b.seen = s; b.hit = 1; this.sv += dir * 10 * this.o.swing * (k % 2 ? 1 : -1); this.on.step?.(b, s, dir, k); } }); this.on.move?.(this.p, this.year()); }
+  cross() { this.b.forEach((b, k) => { const s = b.cloth.step(this.p); if (s !== b.seen) { const dir = s > b.seen ? 1 : -1; b.seen = s; b.hit = 1; this.sv += dir * 10 * this.o.swing * (k % 2 ? 1 : -1); this.on.step?.(b, s, dir, k); } }); this.on.move?.(clamp(this.p, 0, this.max), this.year()); }
   loop(now) {
     this.raf = 0; if (!this.c.isConnected) return; const dt = Math.min(.04, this.last ? (now - this.last) / 1000 : .016); this.last = now; this.time += calm && calm.matches ? 0 : dt; const p0 = this.p;
     if (!this.held) {

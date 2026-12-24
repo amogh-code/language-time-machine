@@ -105,3 +105,4 @@ now-you-know{display:block;margin-top:60px;color:var(--ink)}
 .pair{display:flex;gap:10px}.pair>div{flex:1;position:relative;min-width:0}
 @media(max-height:480px) and (orientation:landscape){#year{font-size:40px}#law{top:92px}.futures{bottom:10px}#opening{font-size:44px}#level header{min-height:64px;padding-top:8px}#level h2{font-size:22px}.foot{min-height:70px;padding:6px 70px}.opt{height:50px;flex:0 1 auto;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+.low .tagm{top:auto;bottom:14px;left:0;right:90px}
