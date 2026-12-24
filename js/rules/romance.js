@@ -103,7 +103,7 @@ export const portuguese = [...start, blSyn, qual, law('p-met', 320, 90, 'y raise
   law('p-soft', 450, 100, 'c softens before e and i', 's k > j ʃ / V _ [V front]', 'k k > ts & / _ [V front]', 'k > ts / # _ [V front] | C _ [V front]', 'k > dz / V _ [V front]', '{k t} j > ts & / C _', '{k} j > ts &', 't j > dz & / V _', 'ɡ > dʒ / # _ [V front] | C _ [V front]', 'ɡ > 0 / V _ [V front]', '{d ɡ} j > dʒ & / V _', 'd j > ts & / C _', 's s j > j ʃ &', 's j > j ʒ / V _', 'j s > j ʃ', 'r j > j r / V _', 'p j > j b / V _', 'j > dʒ / # _ | V _ V'),
   law('p-ch', 500, 120, 'pl, cl, fl become ch', '{p k f} l > tʃ & / # _ | {n m} _', '{b ɡ f k p} l > = r'),
   law('p-ai', 550, 100, 'ay closes to ey', 'a j > e j ! _ {a o e} ! _ #'),
-  law('p-len', 580, 100, 'consonants melt between vowels', 'd > 0 / V _ V ! [str] _ {u o} #', 'β > v', 'b > v / V _ r', spLen, 's > z / V _ V ! _ s ! s _', 'f > v / V _ V'),
+  law('p-len', 580, 100, 'consonants melt between vowels', 'd > 0 / V _ V ! [str] _ {u o} #', 'β > v', 'b > v / V _ r', spLen, 's > z / V _ V ! _ s ! s _'),
   law('p-syn', 650, 100, 'weak vowels drop', '[V uns post pen !a] > 0 / V ... {l r s n m b z} _ {C} V ! _ {l r n} V', '[V uns pre !init !a] > 0 / V {l r s z n t d} _ {C} V ! {b d ɡ t k p β v s f m n} {r l} _ ! _ C C'),
   law('p-end', 700, 80, 'final u becomes o', 'u > o / _ # | _ s #', '[i uns] > e / _ #'),
   law('p-apo', 900, 100, 'final e drops', '[e uns] > 0 / V {l r s z ts dz n} _ # ! {l r s} [C] _ #', 'dz > ts / _ #', 'z > s / _ #'),

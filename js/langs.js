@@ -25,6 +25,8 @@ const nasFR = f => s => f(s).map(x => (x.nas && ['ɛ', 'e', 'œ', 'æ'].includes
 const ere = w => latin(w.replace(/ere$/, 'ēre'));
 // Brazilian dictionaries write the last weak vowel both ways
 const ptEnd = f => s => { const r = f(s), e = r[r.length - 1]; if (e && !e.nas && 'oe'.includes(e.p)) r[r.length - 1] = { ...e, p: e.p === 'o' ? 'u' : 'i' }; return r; };
+// Hindi dictionaries write the same thing two ways: a nasal vowel, or a vowel plus n
+const hiNas = f => s => { const r = f(s), o = []; r.forEach((x, i) => { const n = r[i + 1]; if (x.nas && n && ['stop', 'aff'].includes(PH[n.p].manner)) o.push({ ...x, nas: false }, { p: 'n', long: false, nas: false, str: 0 }); else o.push(x); }); return o.map((x, i) => (x.p === 'm' && o[i + 1] && PH[o[i + 1].p].manner === 'stop' ? { ...x, p: 'n' } : x)); };
 export const LANGS = [
   L('French', 'French', 'Latin', 'French', 1, latin, R.french, nasFR(remap({ ɑ: 'a', ɥ: 'w', r: 'ʁ' }, { drop: ['ə'] }))),
   L('Spanish', 'Spanish', 'Latin', 'Spanish', 1, ere, R.spanish, remap({ β: 'b', ð: 'd', ɣ: 'ɡ', ʎ: 'ʝ', ŋ: 'n', ɟ: 'ʝ' })),
@@ -32,7 +34,7 @@ export const LANGS = [
   L('Portuguese', 'Portuguese', 'Latin', 'Brazil', 1, ere, R.portuguese, ptEnd(remap({ ɐ: 'a', ʁ: 'ɾ', ɻ: 'ɾ', ɹ: 'ɾ', x: 'ɾ', h: 'ɾ', r: 'ɾ', ŋ: 'n', ɪ: 'i', ʊ: 'u' }))),
   L('Romanian', 'Romanian', 'Latin', 'Romanian', 1, latin, R.romanian, remap({ e̯: 'j', o̯: 'w', ŋ: 'n', ɾ: 'r', ʌ: 'ə' })),
   L('English', 'English', 'Old English', 'English', 900, oldEnglish, O.english, remap({ ɔ: 'ɑ', ɒ: 'ɑ', ɪ: 'i', ʊ: 'u', ɾ: 't', r: 'ɹ', ɜ: 'ə', ʌ: 'ə', j: 'i', w: 'u', ɐ: 'ə', e: 'e' })),
-  L('Hindi', 'Hindi', 'Sanskrit', 'Hindi', -500, sanskrit, O.hindi, remap({ ɑ: 'a', ɪ: 'i', ʊ: 'u', ɐ: 'ə', ɛ: 'ɛ', ʌ: 'ə', ŋ: 'n', ɳ: 'n', ɲ: 'n', r: 'ɾ', h: 'ɦ', v: 'ʋ', w: 'ʋ' }, { long: false })),
+  L('Hindi', 'Hindi', 'Sanskrit', 'Hindi', -500, sanskrit, O.hindi, hiNas(remap({ ɑ: 'a', ɪ: 'i', ʊ: 'u', ɐ: 'ə', ɛ: 'ɛ', ʌ: 'ə', ŋ: 'n', ɳ: 'n', ɲ: 'n', r: 'ɾ', h: 'ɦ', v: 'ʋ', w: 'ʋ' }, { long: false }))),
   L('Greek', 'Greek', 'Ancient Greek', 'Greek', -450, greek, O.greek, remap({ c: 'k', ɟ: 'ɡ', ç: 'x', ʝ: 'ɣ', ŋ: 'n', r: 'ɾ', ɲ: 'n', ʎ: 'l' })),
   L('Kannada', 'Kannada', 'Old Kannada', 'Kannada', 850, kannada, O.kannada, remap({ ɐ: 'a', ə: 'a', ʌ: 'a', v: 'ʋ', w: 'ʋ', r: 'ɾ', ŋ: 'n', ɲ: 'n' }, { long: true })),
 ];
