@@ -71,7 +71,7 @@ export const spanish = [...start, blSyn, qual, law('s-met', 320, 90, 'y raises t
   law('s-syn', 750, 100, 'weak vowels drop', '[V uns post pen !a] > 0 / V ... C _ C V', '[{e i} uns pre !init] > 0 / V {l r s n m t d ts dz} _ C V ! {b d ɡ t k p β v s f m n} {r l} _ ! {ʎ ɲ ʝ} _ ! V j _'),
   law('s-glue', 800, 80, 'b and d fill the gaps', '{m} n > m r', 'n m > l m', '0 > b / m _ {r l}', '0 > d / {n l} _ r', '{d} ɡ > z ɡ', 'd {ts dz} > dz &', '{t d} n > n d', '{p b β v} {t d} > w d', 't > 0 / s _ {ɡ m}', '{t d k ɡ} > 0 / {n s r} _ {t d s}'),
   law('s-apo', 1050, 100, 'final e drops', '[e uns] > 0 / V {d l n r s z ts dz} _ # ! r r _ '),
-  law('s-ch', 1000, 80, 'yt becomes ch', 'j t > tʃ & / V _ V', 'j s > ʃ &'),
+  law('s-ch', 1060, 80, 'yt becomes ch', 'j t > tʃ & / V _ V', 'j s > ʃ &'),
   law('s-r', 1100, 80, 'r rolls at the start', 'r > ɾ ! # _ ! {n l s} _ ! r _ ! _ r', 'r ≡ > r &'),
   law('s-lj', 1150, 100, 'ly turns to zh'),
   law('s-illo', 1350, 80, '-iello shrinks to -illo', 'j e > i & / _ ʎ'),

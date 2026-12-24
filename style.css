@@ -61,7 +61,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .opt{background:var(--paper);min-width:120px;height:66px;padding:0 24px;font:700 30px/1 Gentium,Tiro,serif;border-radius:3px 3px 18px 3px;transition:transform .4s var(--spring),opacity .3s,background .3s}
 .opt.yes{background:var(--ink);color:#fff;transform:scale(1.08)}.opt.no{opacity:.35;transform:translateY(10px) rotate(-3deg)}.opt:disabled{cursor:default}
 .said{font-size:21px;text-align:center;max-width:620px;text-wrap:balance}
-.curtain{position:absolute;inset:20px 4% 86px;background:repeating-linear-gradient(90deg,#28584f 0 14px,#1f4a42 14px 26px,#326a5f 26px 34px);transition:transform 1s cubic-bezier(.6,0,.2,1);transform-origin:0 0}.curtain.up{transform:scaleY(.03)}
+.curtain{position:absolute;inset:20px 4% 86px;background:repeating-linear-gradient(90deg,#28584f 0 14px,#1f4a42 14px 26px,#326a5f 26px 34px);transition:transform 1s cubic-bezier(.6,0,.2,1);transform-origin:0 0}.curtain.up{transform:scaleY(.016)}
 .laws{display:grid;gap:10px;align-content:center;max-width:330px!important;touch-action:none}
 .lawc{background:var(--paper);padding:16px 18px;text-align:left;font-size:19px;line-height:1.2;border-radius:3px 3px 18px 3px;cursor:grab;touch-action:none;display:flex;gap:14px;align-items:center;transition:transform .35s var(--spring);position:relative}.lawc.lift{transition:none;z-index:3;cursor:grabbing}
 .lawc b{font:700 28px/1 Gentium;white-space:nowrap}

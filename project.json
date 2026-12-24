@@ -1,0 +1,59 @@
+{
+  "title": "Language time machine",
+  "words": "Word ribbons",
+  "line": "Pull a word through 2,000 years and watch its sounds bend, split and vanish.",
+  "section": "sound",
+  "wow": 3,
+  "play": "play.html",
+  "what": [
+    "Every sound in a word is a ribbon, and you pull the word down through time.",
+    "Latin noctem hangs from the top. Pull, and it splits into French nuit, Spanish noche, Italian notte, Portuguese noite and Romanian noapte. Each bend is a real sound law with a rough date, and each century speaks aloud.",
+    "There are nine languages: French, Spanish, Italian, Portuguese, Romanian, English, Hindi, Greek and Kannada. Keep pulling past today and the ribbon frays into 100 possible futures."
+  ],
+  "pictures": [
+    { "src": "start/hero.webp", "say": "Night becomes five words" },
+    { "src": "start/1.webp", "say": "k and t melt into ch" },
+    { "src": "start/2.webp", "say": "Rebuild a lost Latin word" },
+    { "src": "shots/ties.webp", "say": "Father is pater" },
+    { "src": "start/3.webp", "say": "A name on its way to 3000" }
+  ],
+  "use": [
+    "Pull the word down, or press play.",
+    "Tap one of the five children to follow it alone, law by law.",
+    "Open Play for nine tricks. Guess Kannada from Tamil, tune English back to 1450, put laws in order, or raise a dead word.",
+    "Type your name and send it to the year 3000."
+  ],
+  "built": [
+    "The laws are written the way linguists write them. A small engine reads lines such as “k > tʃ / _ [V front]” and applies about 180 laws, made of 800 such lines, in order of date.",
+    "The engine remembers which sound grew out of which. That family tree is what the ribbons draw.",
+    "The laws were tuned on half of a list of about 12,000 inherited words. The other half was kept shut and scored once.",
+    "The voice is computed. A buzzing source passes through resonances placed where the tongue and lips would put them, so there are no recordings. A speech recogniser was used once, before release, to check that the sounds could be told apart.",
+    "Each future is a random run of laws that really happened to some language, at about the pace languages change."
+  ],
+  "stack": [
+    { "name": "Plain JavaScript", "why": "the law engine, the forecast and the voice, with no framework and no build step" },
+    { "name": "Canvas", "why": "draws the silk" },
+    { "name": "Web Audio", "why": "plays the computed voice" },
+    { "name": "Python", "why": "prepared the word list, once, before release" },
+    { "name": "Playwright", "why": "plays all nine tricks on a phone and a laptop screen as a test" }
+  ],
+  "research": [
+    { "text": "Textbook laws alone rebuilt very few French words exactly, until each rule was checked against real words. That set the method: test every law, drop the ones that hurt.", "source": "Marr and Mortensen, Computerized Forward Reconstruction for Analysis in Diachronic Phonology, and Latin to French Reflex Prediction, 2020", "url": "https://aclanthology.org/2020.lt4hala-1.5/" },
+    { "text": "Modern pronunciations for the test came from here.", "source": "WikiPron, CUNY", "url": "https://github.com/CUNY-CL/wikipron" },
+    { "text": "Which word comes from which came from an etymology table made from Wiktionary.", "source": "Nickmancol, etymology, Hugging Face", "url": "https://huggingface.co/datasets/Nickmancol/etymology" },
+    { "text": "Order and dates of the French laws.", "source": "Wikipedia, Phonological history of French", "url": "https://en.wikipedia.org/wiki/Phonological_history_of_French" },
+    { "text": "The English vowel levels follow the Great Vowel Shift.", "source": "Wikipedia, Great Vowel Shift", "url": "https://en.wikipedia.org/wiki/Great_Vowel_Shift" }
+  ],
+  "limits": [
+    "It gets every sound right in 26 to 47% of never-seen words for most languages, 29% for Romanian, 44% for English and 76% for Greek. Sound by sound it gets 78 to 97%.",
+    "The future is close to a coin toss. Standing in ancient Rome, it picked the sound that would survive 54 times in 100.",
+    "Kannada rests on only 13 test words.",
+    "Dates are rough. Scholars often disagree by a century or more.",
+    "The voice is understandable but robotic. It hasn’t been checked by a phonetician, or on many real phones."
+  ],
+  "know": [
+    "Sounds change by rules, not by laziness or mistakes.",
+    "Hindi haath and Sanskrit hasta are the same word, 2,500 years apart.",
+    "Whatever you call correct today, someone in 3000 will call ancient."
+  ]
+}
