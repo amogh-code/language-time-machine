@@ -1,0 +1,332 @@
+[
+ {
+  "id": "French",
+  "laws": {
+   "n": 783,
+   "exact": 0.3525,
+   "sounds": 0.8054
+  },
+  "none": {
+   "n": 783,
+   "exact": 0,
+   "sounds": 0.5217
+  },
+  "shuffled": {
+   "exact": 0.0291,
+   "sounds": 0.6318
+  },
+  "cross": {
+   "French": {
+    "n": 783,
+    "exact": 0.3525,
+    "sounds": 0.8054
+   },
+   "Spanish": {
+    "n": 783,
+    "exact": 0,
+    "sounds": 0.5281
+   },
+   "Italian": {
+    "n": 783,
+    "exact": 0.0026,
+    "sounds": 0.5686
+   },
+   "Portuguese": {
+    "n": 783,
+    "exact": 0.0026,
+    "sounds": 0.5637
+   },
+   "Romanian": {
+    "n": 783,
+    "exact": 0.023,
+    "sounds": 0.5728
+   }
+  },
+  "borrowed": {
+   "n": 961,
+   "exact": 0.0447,
+   "sounds": 0.6877
+  },
+  "auc": 0.691
+ },
+ {
+  "id": "Spanish",
+  "laws": {
+   "n": 776,
+   "exact": 0.4588,
+   "sounds": 0.8816
+  },
+  "none": {
+   "n": 776,
+   "exact": 0.0013,
+   "sounds": 0.6612
+  },
+  "shuffled": {
+   "exact": 0.1769,
+   "sounds": 0.8127
+  },
+  "cross": {
+   "French": {
+    "n": 776,
+    "exact": 0.0026,
+    "sounds": 0.513
+   },
+   "Spanish": {
+    "n": 776,
+    "exact": 0.4588,
+    "sounds": 0.8816
+   },
+   "Italian": {
+    "n": 776,
+    "exact": 0.0451,
+    "sounds": 0.7556
+   },
+   "Portuguese": {
+    "n": 776,
+    "exact": 0.067,
+    "sounds": 0.7508
+   },
+   "Romanian": {
+    "n": 776,
+    "exact": 0,
+    "sounds": 0.6597
+   }
+  },
+  "borrowed": {
+   "n": 1092,
+   "exact": 0.0861,
+   "sounds": 0.844
+  },
+  "auc": 0.633
+ },
+ {
+  "id": "Italian",
+  "laws": {
+   "n": 980,
+   "exact": 0.4724,
+   "sounds": 0.9219
+  },
+  "none": {
+   "n": 980,
+   "exact": 0.0541,
+   "sounds": 0.7783
+  },
+  "shuffled": {
+   "exact": 0.3372,
+   "sounds": 0.9019
+  },
+  "cross": {
+   "French": {
+    "n": 980,
+    "exact": 0,
+    "sounds": 0.5226
+   },
+   "Spanish": {
+    "n": 980,
+    "exact": 0.0796,
+    "sounds": 0.7808
+   },
+   "Italian": {
+    "n": 980,
+    "exact": 0.4724,
+    "sounds": 0.9219
+   },
+   "Portuguese": {
+    "n": 980,
+    "exact": 0.0194,
+    "sounds": 0.7376
+   },
+   "Romanian": {
+    "n": 980,
+    "exact": 0.0153,
+    "sounds": 0.7146
+   }
+  },
+  "borrowed": {
+   "n": 728,
+   "exact": 0.2157,
+   "sounds": 0.9102
+  },
+  "auc": 0.595
+ },
+ {
+  "id": "Portuguese",
+  "laws": {
+   "n": 789,
+   "exact": 0.4208,
+   "sounds": 0.8812
+  },
+  "none": {
+   "n": 789,
+   "exact": 0,
+   "sounds": 0.6755
+  },
+  "shuffled": {
+   "exact": 0.032,
+   "sounds": 0.7791
+  },
+  "cross": {
+   "French": {
+    "n": 789,
+    "exact": 0.0025,
+    "sounds": 0.6034
+   },
+   "Spanish": {
+    "n": 789,
+    "exact": 0.1369,
+    "sounds": 0.7908
+   },
+   "Italian": {
+    "n": 789,
+    "exact": 0.0558,
+    "sounds": 0.7528
+   },
+   "Portuguese": {
+    "n": 789,
+    "exact": 0.4208,
+    "sounds": 0.8812
+   },
+   "Romanian": {
+    "n": 789,
+    "exact": 0.0228,
+    "sounds": 0.6736
+   }
+  },
+  "borrowed": {
+   "n": 703,
+   "exact": 0.0626,
+   "sounds": 0.8213
+  },
+  "auc": 0.667
+ },
+ {
+  "id": "Romanian",
+  "laws": {
+   "n": 387,
+   "exact": 0.2868,
+   "sounds": 0.8247
+  },
+  "none": {
+   "n": 387,
+   "exact": 0.0026,
+   "sounds": 0.6368
+  },
+  "shuffled": {
+   "exact": 0.1628,
+   "sounds": 0.7765
+  },
+  "cross": {
+   "French": {
+    "n": 387,
+    "exact": 0,
+    "sounds": 0.5163
+   },
+   "Spanish": {
+    "n": 387,
+    "exact": 0.0026,
+    "sounds": 0.6538
+   },
+   "Italian": {
+    "n": 387,
+    "exact": 0.0155,
+    "sounds": 0.6853
+   },
+   "Portuguese": {
+    "n": 387,
+    "exact": 0.0026,
+    "sounds": 0.6225
+   },
+   "Romanian": {
+    "n": 387,
+    "exact": 0.2868,
+    "sounds": 0.8247
+   }
+  },
+  "borrowed": {
+   "n": 185,
+   "exact": 0.0703,
+   "sounds": 0.8017
+  },
+  "auc": 0.574
+ },
+ {
+  "id": "English",
+  "laws": {
+   "n": 1486,
+   "exact": 0.4394,
+   "sounds": 0.8722
+  },
+  "none": {
+   "n": 1486,
+   "exact": 0.0357,
+   "sounds": 0.6969
+  },
+  "shuffled": {
+   "exact": 0.1888,
+   "sounds": 0.7857
+  }
+ },
+ {
+  "id": "Hindi",
+  "laws": {
+   "n": 292,
+   "exact": 0.2603,
+   "sounds": 0.7835
+  },
+  "none": {
+   "n": 292,
+   "exact": 0.0103,
+   "sounds": 0.6412
+  },
+  "shuffled": {
+   "exact": 0.1045,
+   "sounds": 0.7171
+  },
+  "borrowed": {
+   "n": 373,
+   "exact": 0.0965,
+   "sounds": 0.7215
+  },
+  "auc": 0.603
+ },
+ {
+  "id": "Greek",
+  "laws": {
+   "n": 712,
+   "exact": 0.7556,
+   "sounds": 0.9549
+  },
+  "none": {
+   "n": 712,
+   "exact": 0.0716,
+   "sounds": 0.8305
+  },
+  "shuffled": {
+   "exact": 0.5758,
+   "sounds": 0.9372
+  },
+  "borrowed": {
+   "n": 107,
+   "exact": 0.9065,
+   "sounds": 0.9941
+  },
+  "auc": 0.415
+ },
+ {
+  "id": "Kannada",
+  "laws": {
+   "n": 13,
+   "exact": 0.8462,
+   "sounds": 0.9697
+  },
+  "none": {
+   "n": 13,
+   "exact": 0.2308,
+   "sounds": 0.7989
+  },
+  "shuffled": {
+   "exact": 0.8571,
+   "sounds": 0.9719
+  }
+ }
+]
