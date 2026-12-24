@@ -1,12 +1,12 @@
 // A mouth made of maths. A buzzing source (or hiss) is pushed through resonances that sit where
 // a tongue, lips and nose would put them. No recordings anywhere.
 import { PH } from './phones.js';
-const VW = { i: [280, 2250, 3000], ɪ: [390, 1980, 2580], e: [400, 2100, 2700], ɛ: [550, 1820, 2520], æ: [700, 1680, 2450], a: [760, 1380, 2520], ɐ: [640, 1350, 2480], ɑ: [720, 1090, 2500], ɒ: [620, 920, 2450], ɔ: [570, 850, 2450], o: [420, 800, 2400], ʊ: [430, 1020, 2300], u: [300, 760, 2250], y: [280, 1850, 2150], ʏ: [380, 1700, 2200], ø: [400, 1600, 2200], œ: [540, 1480, 2280], ə: [500, 1450, 2450], ɜ: [530, 1380, 2350], ʌ: [620, 1200, 2520], ɨ: [320, 1650, 2400], ʉ: [310, 1450, 2200], ɤ: [450, 1150, 2400], ɯ: [320, 1300, 2300], ɚ: [480, 1300, 1680], ɝ: [500, 1300, 1680] };
+const VW = { i: [280, 2250, 3000], ɪ: [390, 1980, 2580], e: [450, 2020, 2650], ɛ: [560, 1880, 2580], æ: [700, 1680, 2450], a: [760, 1380, 2520], ɐ: [640, 1350, 2480], ɑ: [720, 1090, 2500], ɒ: [620, 920, 2450], ɔ: [590, 900, 2500], o: [480, 860, 2450], ʊ: [430, 1020, 2300], u: [300, 760, 2250], y: [280, 1850, 2150], ʏ: [380, 1700, 2200], ø: [400, 1600, 2200], œ: [540, 1480, 2280], ə: [500, 1450, 2450], ɜ: [530, 1380, 2350], ʌ: [620, 1200, 2520], ɨ: [320, 1650, 2400], ʉ: [310, 1450, 2200], ɤ: [450, 1150, 2400], ɯ: [320, 1300, 2300], ɚ: [480, 1300, 1680], ɝ: [500, 1300, 1680] };
 const LOC = { lab: [300, 880, 2250], labd: [320, 1100, 2300], den: [320, 1400, 2550], alv: [320, 1750, 2650], pav: [300, 1950, 2550], ret: [340, 1650, 1950], pal: [280, 2250, 3000], vel: [300, 1700, 2300], uvu: [420, 1100, 2400], glo: null };
 // hiss: [frequency, width, level] pairs
-const HISS = { f: [[1800, 2500, .10], [7500, 4000, .22]], θ: [[2000, 2500, .06], [7000, 4500, .2]], s: [[5200, 900, .55], [7600, 1600, .6]], ʃ: [[2700, 500, .5], [4600, 1500, .4]], ʂ: [[2200, 450, .5], [3900, 1300, .35]], ç: [[3100, 500, .4], [4800, 1500, .25]], x: [[1500, 350, .42], [3300, 1300, .12]], ɸ: [[1200, 2000, .12], [6000, 4500, .12]], h: [[900, 900, .1], [2000, 1500, .1]] };
+const HISS = { f: [[1800, 2500, .07], [7500, 4000, .13]], θ: [[2000, 2500, .06], [7000, 4500, .2]], s: [[5200, 900, .55], [7600, 1600, .6]], ʃ: [[2700, 500, .5], [4600, 1500, .4]], ʂ: [[2200, 450, .5], [3900, 1300, .35]], ç: [[3100, 500, .4], [4800, 1500, .25]], x: [[1500, 350, .42], [3300, 1300, .12]], ɸ: [[1200, 2000, .12], [6000, 4500, .12]], h: [[900, 900, .1], [2000, 1500, .1]] };
 const HK = { f: 'f', v: 'f', θ: 'θ', ð: 'θ', s: 's', z: 's', ts: 's', dz: 's', ʃ: 'ʃ', ʒ: 'ʃ', tʃ: 'ʃ', dʒ: 'ʃ', tʃʰ: 'ʃ', dʒʱ: 'ʃ', ʂ: 'ʂ', ç: 'ç', ʝ: 'ç', x: 'x', ɣ: 'x', ɸ: 'ɸ', β: 'ɸ', h: 'h', ɦ: 'h' };
-const BURST = { lab: [[700, 700, .3], [1500, 1500, .12]], alv: [[3800, 1200, .5], [6000, 2500, .3]], den: [[3800, 1500, .4], [6000, 2500, .3]], ret: [[2400, 600, .5], [3800, 1500, .2]], pal: [[2900, 600, .5], [4200, 1500, .2]], vel: [[1700, 380, .55], [3400, 1500, .12]], glo: [[600, 900, .02], [1500, 900, .02]] };
+const BURST = { lab: [[600, 500, .5], [1300, 1500, .1]], alv: [[4000, 900, .7], [6200, 2500, .4]], den: [[3800, 1500, .4], [6000, 2500, .3]], ret: [[2400, 600, .5], [3800, 1500, .2]], pal: [[2900, 600, .5], [4200, 1500, .2]], vel: [[1700, 300, 1.1], [3400, 1500, .16]], glo: [[600, 900, .02], [1500, 900, .02]] };
 const SR = 22050, FR = 110; // 5 ms frames
 
 function plan(w, rate) {
@@ -16,7 +16,7 @@ function plan(w, rate) {
     const f = PH[s.p], q = w[i + 1], p = w[i - 1], last = i === w.length - 1;
     if (f.V) {
       let ms = s.str ? 150 : 88; if (s.long) ms *= 1.55; if (last) ms *= 1.3; if (q && PH[q.p].C && !PH[q.p].vcd) ms *= .88;
-      put(ms, { F: VW[s.p], av: s.str ? 1 : .72, nas: s.nas ? .9 : q && PH[q.p].manner === 'nas' ? .25 : 0, V: 1 }); return;
+      put(ms, { F: VW[s.p], av: (s.str ? 1 : .78) * (1 + (6 - f.h) * .09), nas: s.nas ? .9 : q && PH[q.p].manner === 'nas' ? .25 : 0, V: 1 }); return;
     }
     const v = near(i); let L = LOC[f.place] || v; if (f.place === 'vel') L = [300, Math.min(2300, Math.max(900, v[1] * 1.08)), Math.max(2000, Math.min(2500, v[1] * 1.15 + 100))];
     if (f.rnd) L = [300, 720, 2200]; const mix = f.place === 'glo' ? 1 : .35, F = L.map((x, k) => x * (1 - mix) + v[k] * mix);
@@ -24,11 +24,11 @@ function plan(w, rate) {
     if (f.manner === 'stop' || f.manner === 'aff') {
       put(gemPrev ? 80 : i === 0 ? 40 : 62, { F, av: 0, buzz: f.vcd ? .38 : 0 }); if (gemNext) return;
       if (f.manner === 'aff') { put(f.vcd ? 60 : 85, { F, af: .9, hiss: HISS[HK[s.p]], av: vb * .8 }); if (f.asp) put(45, { F: v, ah: .5, av: f.vcd ? .4 : 0 }); }
-      else { put(8, { F, af: f.vcd ? .8 : 1, hiss: BURST[f.place] || BURST.alv, av: 0 }); if (f.asp) put(60, { F: v, ah: .6, av: f.vcd ? .5 : 0 }); else if (!f.vcd) put(14, { F: v.map((x, k) => (x + F[k]) / 2), ah: .3 }); }
+      else { put(f.place === 'vel' ? 20 : 9, { F, af: f.vcd ? .8 : 1, hiss: BURST[f.place] || BURST.alv, av: 0 }); if (f.asp) put(60, { F: v, ah: .6, av: f.vcd ? .5 : 0 }); else if (!f.vcd) put(f.place === 'vel' ? 26 : 14, { F: v.map((x, k) => (x + F[k]) / 2), ah: .3 }); }
       return;
     }
     if (f.manner === 'fric') { const h = HK[s.p]; if (h === 'h') return put(65, { F: v, ah: .55, av: f.vcd ? .45 : 0 }); return put((f.vcd ? 72 : 105) * (last ? 1.2 : 1) * (gemPrev ? .8 : 1), { F, af: f.vcd ? .45 : .85, hiss: HISS[h], av: f.vcd ? .42 : 0 }); }
-    if (f.manner === 'nas') return put(gemPrev ? 60 : last ? 100 : 72, { F: [270, F[1], F[2]], av: .55, nas: 1 });
+    if (f.manner === 'nas') return put(gemPrev ? 60 : last ? 100 : 72, { F: [270, F[1], F[2]], av: .8, nas: 1 });
     if (f.manner === 'lat') return put(gemPrev ? 55 : 68, { F: [350, f.place === 'pal' ? 2100 : f.place === 'ret' ? 1350 : s.p === 'ɫ' ? 850 : 1250 * .7 + v[1] * .3, f.place === 'ret' ? 2100 : 2750], av: .66 });
     if (s.p === 'ɹ' || s.p === 'ɻ') return put(70, { F: [370, 1200, 1620], av: .7 });
     if (s.p === 'ʁ') return put(75, { F: [470, 1080, 2350], av: .5, af: .35, hiss: [[1200, 400, .3], [2600, 1200, .08]] });
@@ -48,7 +48,7 @@ export function synth(w, { pitch = 122, rate = 1 } = {}) {
   F.forEach(a => smooth(a, 4)); smooth(av, 1); smooth(ah, 1); smooth(nas, 3); smooth(buzz, 1);
   const out = new Float32Array(T * FR); const y = new Float64Array(24); let ph = 0, gl = 0, seed = 7, n1 = 0, tilt = 0, dc = 0, dcx = 0, hp = 0;
   const noise = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x40000000 - 1; };
-  let cur = null; const fz = [0, 0];
+  const NV = new Float32Array(T); { let q = lead; for (const e of ev) for (let k = 0; k < e.n; k++) NV[q++] = e.V ? .4 : 1; } let cur = null; const fz = [0, 0];
   for (let k = 0; k < T; k++) {
     const u = Math.min(k + 1, T - 1), x = (k - lead) / Math.max(1, N), bump = Math.exp(-(((k - stT) / 22) ** 2)), f0 = pitch * (1.08 - .22 * x + .2 * bump) * (1 + .008 * Math.sin(k * .17));
     if (hs[k]) cur = hs[k];
@@ -61,7 +61,7 @@ export function synth(w, { pitch = 122, rate = 1 } = {}) {
       let s = tilt * 9 * A + asp * (H * 3.2 + A * .12), v;
       const rz = (R, q, inp) => { const o = R[0] * inp + R[1] * y[q] + R[2] * y[q + 1]; y[q + 1] = y[q]; y[q] = o; return o; };
       v = rz(R1, 0, s); v = rz(R2, 2, v); v = rz(R3, 4, v); v = rz(R4, 6, v); v = rz(R5, 8, v);
-      const nn = rz(RN, 10, s); v = v * (1 - NZ * .55) + nn * NZ * .5;
+      const nn = rz(RN, 10, s); v = v * (1 - NZ * NV[k] * .8) + nn * NZ * (.3 + NV[k] * .5);
       v += tilt * B * 1.1 * .5;
       if (cur) { const d = nz - n1; v += (rz(H1, 12, d) * cur[0][2] * 2.2 + rz(H2, 14, d) * cur[1][2] * 2.2) * Z; } n1 = nz;
       dc = v - dcx + .985 * dc; dcx = v; out[k * FR + i] = dc;

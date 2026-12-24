@@ -1,4 +1,4 @@
 // node tools/wav.mjs out.wav "n ˈa p t e" ... : write the voice to a file, words half a second apart
 import fs from 'fs'; import { word } from '../js/engine.js'; import { synth } from '../js/voice.js';
-const [, , f, ...ws] = process.argv, parts = []; let sr = 22050; for (const w of ws) { const r = synth(word(w)); parts.push(r.pcm); if (ws.length > 1) parts.push(new Float32Array(sr / 2)); }
+const [, , f, ...ws] = process.argv, sr = 22050, parts = [new Float32Array(sr / 5)]; for (const w of ws) { const r = synth(word(w)); parts.push(r.pcm); parts.push(new Float32Array(sr / 2)); }
 const n = parts.reduce((a, x) => a + x.length, 0), b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); let o = 44; for (const p of parts) for (const x of p) { b.writeInt16LE(Math.max(-1, Math.min(1, x)) * 32767, o); o += 2; } fs.writeFileSync(f, b);
