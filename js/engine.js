@@ -134,17 +134,29 @@ export function apply(rule, w) {
   if (!out.some(s => s.str === 1)) { const vs = out.filter(s => PH[s.p].V); if (vs.length) vs[vs.length - 1].str = 1; }
   return out;
 }
+// One law, all its parts, remembering which earlier sounds each new sound grew out of.
+export function pass(law, w) {
+  let cur = w, m = new Map(w.map(s => [s.id, [s.id]]));
+  for (const r of law.r) {
+    const nw = apply(r, cur); if (nw === cur) continue;
+    const n = new Map(); for (const s of nw) n.set(s.id, m.get(s.id) || [...new Set((s.from || []).flatMap(f => m.get(f) || []))]);
+    m = n; cur = nw;
+  }
+  return { after: cur, src: m };
+}
 // Run a word through dated laws. Returns the starting form and every step that changed it.
 export function run(laws, start, { skip, until = Infinity } = {}) {
   let w = start; const steps = [];
   for (const law of laws) {
     if (law.y > until) break;
     if (skip && skip.has(law.id)) continue;
-    let nw = w;
-    for (const r of law.r) nw = apply(r, nw);
-    if (nw !== w && !same(nw, w)) { steps.push({ law, before: w, after: nw }); }
-    w = nw;
+    const { after, src } = pass(law, w);
+    if (after !== w && !same(after, w)) steps.push({ y: law.y, law, before: w, after, src });
+    else if (after !== w) { w = relink(steps, w, after, src); continue; }
+    w = after;
   }
   return { start, steps, end: w };
 }
+// A law that changed something and changed it back leaves no step, so the step before inherits its links.
+function relink(steps, w, after, src) { const l = steps[steps.length - 1]; if (!l) return w; const n = new Map(); for (const s of after) n.set(s.id, [...new Set((src.get(s.id) || []).flatMap(i => l.src.get(i) || []))]); l.src = n; l.after = after; return after; }
 const same = (a, b) => a.length === b.length && a.every((s, i) => s.p === b[i].p && s.long === b[i].long && s.nas === b[i].nas);
